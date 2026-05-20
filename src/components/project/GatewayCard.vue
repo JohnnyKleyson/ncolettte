@@ -28,8 +28,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useScrollAnimation } from '@/composables/useScrollAnimation'
+import { computed } from 'vue'
 import type { Gateway } from '@/types'
 
 interface Props {
@@ -38,12 +37,7 @@ interface Props {
 
 const props = defineProps<Props>()
 
-const cardRef = ref<HTMLElement>()
 
-const { isVisible } = useScrollAnimation({
-  threshold: 0.2,
-  once: true
-})
 
 const backgroundStyle = computed(() => {
   if (!props.gateway.image) return {}

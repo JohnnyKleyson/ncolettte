@@ -65,7 +65,6 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useScrollAnimation } from '@/composables/useScrollAnimation'
 import type { BrandingProject } from '@/types'
 
 interface Props {
@@ -77,10 +76,6 @@ defineProps<Props>()
 
 const cardRef = ref<HTMLElement>()
 
-const { isVisible } = useScrollAnimation({
-  threshold: 0.1,
-  once: true
-})
 </script>
 
 <style scoped lang="scss">

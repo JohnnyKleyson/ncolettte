@@ -49,7 +49,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import AnimatedLogo from '@/components/ui/AnimatedLogo.vue'
 
 const route = useRoute()
 
@@ -79,10 +78,6 @@ const closeMobileMenu = () => {
   isMobileMenuOpen.value = false
 }
 
-const handleLogoClick = () => {
-  closeMobileMenu()
-  window.scrollTo({ top: 0, behavior: 'smooth' })
-}
 
 // Close mobile menu on route change
 watch(() => route.path, () => {

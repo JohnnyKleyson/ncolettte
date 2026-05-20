@@ -41,7 +41,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 
 interface Props {
   size?: number
@@ -49,7 +49,7 @@ interface Props {
   accentColor?: string
 }
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   size: 50,
   strokeColor: '#f0ede6',
   accentColor: '#c0392b'

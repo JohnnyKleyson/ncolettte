@@ -1,0 +1,45 @@
+// Color Palette
+$black: #080808;
+$off-white: #f0ede6;
+$red: #8b0000;
+$red-bright: #c0392b;
+$gray-dark: #1a1a1a;
+$gray-medium: #666666;
+$gray-light: #cccccc;
+
+// Typography
+$font-display: 'Cormorant Garamond', serif;
+$font-body: 'DM Sans', sans-serif;
+$font-heading: 'Neue Haas Grotsk Display Pro', sans-serif;
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-2xl: 48px;
+$spacing-3xl: 64px;
+$spacing-4xl: 96px;
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-normal: 0.4s ease;
+$transition-slow: 0.6s ease;
+
+// Z-index layers
+$z-cursor: 9999;
+$z-navigation: 1000;
+$z-overlay: 900;
+$z-modal: 800;
+$z-content: 1;
+$z-background: -1;
+
+// Grain effect
+$grain-opacity: 0.04;
+
+// Breakpoints
+$breakpoint-xs: 600px;
+$breakpoint-sm: 960px;
+$breakpoint-md: 1280px;
+$breakpoint-lg: 1920px;

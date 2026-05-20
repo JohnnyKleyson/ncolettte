@@ -10,8 +10,6 @@ export interface ImageLoadOptions {
  * Composable for handling image loading with support for Cloudflare URLs
  */
 export function useImageLoader(options: ImageLoadOptions = {}) {
-  const { lazy = true, threshold = 0.01 } = options
-
   const isLoading = ref(false)
   const isLoaded = ref(false)
   const hasError = ref(false)
@@ -108,7 +106,7 @@ export function useImageLoader(options: ImageLoadOptions = {}) {
   /**
    * Get sizes attribute value
    */
-  const getSizes = (image: PortfolioImage): string => {
+  const getSizes = (): string => {
     // Default responsive sizes
     return '(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 33vw'
   }

@@ -10,7 +10,7 @@
       <!-- Creative Projects Grid -->
       <div class="creative-grid">
         <div
-          v-for="(project, index) in projects"
+          v-for="project in projects"
           :key="project.id"
           class="grid-item"
           @click="navigateToProject(project.slug)"

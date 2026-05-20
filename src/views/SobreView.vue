@@ -96,7 +96,7 @@ import { ref, onMounted } from 'vue'
 import { useGsapAnimation } from '@/composables/useGsapAnimation'
 import { portfolioOwner } from '@/data/portfolio'
 
-const { fadeInUp, fadeIn } = useGsapAnimation()
+const { fadeInUp } = useGsapAnimation()
 
 const sectionRef = ref<HTMLElement>()
 const headerRef = ref<HTMLElement>()

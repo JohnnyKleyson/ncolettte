@@ -93,7 +93,7 @@ const routes: Array<RouteRecordRaw> = [
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
-  scrollBehavior(to, from, savedPosition) {
+  scrollBehavior(_to, _from, savedPosition) {
     if (savedPosition) {
       return savedPosition
     } else {
@@ -106,7 +106,7 @@ const router = createRouter({
 })
 
 // Update page title and meta tags
-router.beforeEach((to, from, next) => {
+router.beforeEach((to, _from, next) => {
   const title = to.meta.title as string || 'NCOLETTTE'
   const description = to.meta.description as string || 'Portfolio de fotografia e direção criativa'
 

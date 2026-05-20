@@ -23,7 +23,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue'
 import BackgroundGrid from '@/components/ui/BackgroundGrid.vue'
-import AppNavigation from '@/components/navigation/AppNavigation.vue'
 import AppFooter from '@/components/navigation/AppFooter.vue'
 
 const handleScroll = () => {

@@ -1,10 +1,6 @@
 // src/data/dynamicProjects.ts
-// Versão com Cloudflare Images
-// Substitui completamente a versão anterior que usava URLs locais
-
-import { cfImageUrl } from '@/utils/cloudflare'
-import { CLOUDFLARE_IMAGE_MAP } from '@/data/cloudflareImages'
-import type { CloudflareVariant } from '@/utils/cloudflare'
+// NOTE: This file is deprecated and no longer used
+// All projects are now hardcoded directly in their respective views
 
 // ─── Interfaces ───────────────────────────────────────────────────────
 
@@ -27,106 +23,35 @@ export interface Project {
   images: ProjectImage[]
 }
 
-// ─── Helpers ─────────────────────────────────────────────────────────
-
-function formatProjectName(name: string): string {
-  return name
-    .replace(/_/g, ' ')
-    .replace(/-/g, ' ')
-    .replace(/\b\w/g, l => l.toUpperCase())
-}
-
-function buildProjectImage(
-  entry: { filename: string; cloudflareId: string }
-): ProjectImage {
-  return {
-    filename: entry.filename,
-    cloudflareId: entry.cloudflareId,
-    url: cfImageUrl(entry.cloudflareId, 'medium'),
-    thumbnailUrl: cfImageUrl(entry.cloudflareId, 'thumbnail'),
-    largeUrl: cfImageUrl(entry.cloudflareId, 'large'),
-  }
-}
-
-function buildImages(
-  files: Array<{ filename: string; cloudflareId: string }>
-): ProjectImage[] {
-  return [...files]
-    .sort((a, b) =>
-      a.filename.localeCompare(b.filename, undefined, { numeric: true })
-    )
-    .map(buildProjectImage)
-}
-
-function chooseCover(
-  images: ProjectImage[],
-  files: Array<{ filename: string }>
-): ProjectImage {
-  // Prioridade: main.* → cover.* → primeira imagem
-  const priorityIdx = files.findIndex(f =>
-    /^(main|cover)\./i.test(f.filename)
-  )
-  return images[priorityIdx >= 0 ? priorityIdx : 0]
-}
-
-// ─── API Pública ─────────────────────────────────────────────────────
+// ─── API Pública (Deprecated - Returns Empty) ───────────────────────
 
 /**
- * Retorna todos os projetos de uma categoria.
- * @example
- * const editoriais = getProjectsByCategory('editoriais')
+ * @deprecated This function is no longer used. Projects are now hardcoded.
  */
-export function getProjectsByCategory(category: string): Project[] {
-  const categoryData = CLOUDFLARE_IMAGE_MAP[category]
-  if (!categoryData) return []
-
-  return Object.entries(categoryData).map(([slug, files]) => {
-    const images = buildImages(files)
-    return {
-      slug,
-      name: formatProjectName(slug),
-      category,
-      coverImage: chooseCover(images, files),
-      images,
-    }
-  })
+export function getProjectsByCategory(_category: string): Project[] {
+  return []
 }
 
 /**
- * Retorna um projeto específico com todas as imagens.
- * @example
- * const project = getProject('editoriais', 'gangstar')
+ * @deprecated This function is no longer used. Projects are now hardcoded.
  */
 export function getProject(
-  category: string,
-  slug: string
+  _category: string,
+  _slug: string
 ): Project | null {
-  const categoryData = CLOUDFLARE_IMAGE_MAP[category]
-  if (!categoryData?.[slug]) return null
-
-  const files = categoryData[slug]
-  const images = buildImages(files)
-
-  return {
-    slug,
-    name: formatProjectName(slug),
-    category,
-    coverImage: chooseCover(images, files),
-    images,
-  }
+  return null
 }
 
 /**
- * Retorna todos os projetos de todas as categorias.
- * Útil para páginas de busca ou overview.
+ * @deprecated This function is no longer used. Projects are now hardcoded.
  */
 export function getAllProjects(): Project[] {
-  return Object.keys(CLOUDFLARE_IMAGE_MAP).flatMap(getProjectsByCategory)
+  return []
 }
 
 /**
- * Lista todas as categorias disponíveis.
+ * @deprecated This function is no longer used.
  */
 export function getCategories(): string[] {
-  return Object.keys(CLOUDFLARE_IMAGE_MAP)
+  return []
 }
